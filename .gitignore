@@ -1,0 +1,9 @@
+# LoRA 가중치는 100MB가 넘어 Releases에 따로 올린다
+*.safetensors
+# 비밀값·데이터·결과물은 올리지 않는다
+.env
+*.jpg
+*.jpeg
+*.png
+*.webp
+__pycache__/
