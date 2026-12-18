@@ -1,0 +1,12 @@
+# NVIDIA GPU(CUDA) 필수. CPU만 있는 컴퓨터에서는 서버가 켜지지 않는다.
+# 검증 환경: RunPod RTX 4090 24GB, torch 2.8.0+cu129, diffusers 0.43.0, transformers 5.24.0
+# torch는 서버의 CUDA 버전에 맞는 빌드를 설치한다 (https://pytorch.org/get-started/locally/)
+torch==2.8.0
+diffusers==0.43.0
+transformers==5.24.0
+accelerate
+peft
+huggingface_hub
+safetensors
+sentencepiece
+pillow
