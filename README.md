@@ -55,4 +55,20 @@ curl -X POST "http://localhost:8000/character?gender=girl&age=6" \
 - 방법: 기본 모델은 고정하고 LoRA만 학습 (rank 32, 1,200스텝, 한 번에 2쌍, lr 1e-4, 좌우 반전 50%)
 - GPU: RunPod RTX 4090
 
+### 학습 코드
+
+| 파일 | 설명 |
+|---|---|
+| `train_klein_face165_kDXkrEjj.py` | 최종 LoRA를 만든 학습 코드 (RunPod에서 실행한 원본) |
+| `klein_common.py` | 학습 지시문(`train_prompt`) |
+| `gen_common.py` | 경로·실행 환경 기록(`ROOT`, `env_info`) |
+
+최종 LoRA를 만든 실행 명령 (코드 기본값은 rank 16·shift 2라서 옵션으로 바꿨다):
+
+```bash
+python train_klein_face165_kDXkrEjj.py --shift 1.0 --rank 32 --steps 1200 --save-every 600
+```
+
+학습 데이터(`data/klein_set`, 가상 아이 54쌍 폴더)는 포함하지 않으므로 이 저장소만으로는 다시 학습할 수 없다.
+
 학습 데이터와 평가용 사진은 개인정보·이용 조건 때문에 포함하지 않는다.
